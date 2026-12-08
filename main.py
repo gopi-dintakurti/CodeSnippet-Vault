@@ -158,6 +158,34 @@ def all_snippets(db:Session=Depends(get_connection)):
         "msg":"All Snippets",
         "data":all_snippets
     }
+
+@app.get("/snippets/search")
+def get_snippet_by_title(title:str,db:Session=Depends(get_connection)):
+    snippets=db.query(Snippets).filter(
+        Snippets.title.ilike(f"%{title}%")
+    ).all()
+    
+    if not snippets:
+        raise HTTPException(status_code=404,detail="There No Snippets on These Title")
+    
+    return{
+        "msg":"Related Snippets",
+        "data":snippets
+    }
+    
+@app.get("/snippets/language")
+def get_snippet_by_language(language:str,db:Session=Depends(get_connection)):
+    snippets=db.query(Snippets).filter(
+        Snippets.language==language
+    ).all()
+    
+    if not snippets:
+        raise HTTPException(status_code=404,detail="No snippets found for this language")
+    
+    return{
+        "msg":"Related Snippets",
+        "data":snippets
+    }
     
     
 @app.get("/snippets/category")
@@ -290,31 +318,6 @@ def update_partially_snippet(snpt_id:int,data:dict=Body() , db:Session=Depends(g
         "data": snippet
     }
     
-@app.get("/snippets/search")
-def get_snippet_by_title(title:str,db:Session=Depends(get_connection)):
-    snippets=db.query(Snippets).filter(
-        Snippets.title.ilike(f"%{title}%")
-    ).all()
+
     
-    if not snippets:
-        raise HTTPException(status_code=404,detail="There No Snippets on These Title")
-    
-    return{
-        "msg":"Related Snippets",
-        "data":snippets
-    }
-    
-@app.get("/snippets/language")
-def get_snippet_by_language(language:str,db:Session=Depends(get_connection)):
-    snippets=db.query(Snippets).filter(
-        Snippets.language==language
-    ).all()
-    
-    if not snippets:
-        raise HTTPException(status_code=404,detail="No snippets found for this language")
-    
-    return{
-        "msg":"Related Snippets",
-        "data":snippets
-    }
-    
+
