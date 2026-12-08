@@ -5,7 +5,7 @@ from sqlalchemy.orm import declarative_base,sessionmaker
 url=URL.create (
     drivername="mysql+pymysql",
     username="root",
-    password="Gopi@bindu",
+    password="*********",
     host="localhost",
     port=3306,
     database="code_db"
