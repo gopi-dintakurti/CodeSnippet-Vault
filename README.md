@@ -1,54 +1,60 @@
-# 🚀 CodeSnippet Vault
+# CodeSnippet Vault – Code Snippet Management API
 
-**A Code Snippet Management REST API built using Python, FastAPI, MySQL, and SQLAlchemy.**
+CodeSnippet Vault is a REST API project developed using Python, FastAPI, MySQL, and SQLAlchemy ORM. It helps organize, store, retrieve, search, and manage reusable programming code snippets using categories.
 
-CodeSnippet Vault is a backend application designed to help developers store, organize, search, and manage reusable programming code snippets.
+## Technologies Used
 
-The application allows developers to create categories and organize multiple code snippets under each category.
+- Python
+- FastAPI
+- MySQL
+- SQLAlchemy ORM
+- REST API
+- Swagger UI
 
-## 📌 Project Features
+## Features
 
-### 1. Category Management
+### Category Management
 - Create new categories.
 - Retrieve all categories.
-- Retrieve category details by ID.
-- Update category information.
-- Partially update category information.
+- Retrieve a single category with related snippets.
+- Update category details.
+- Partially update category details.
 - Delete categories along with their associated snippets.
 
-### 2. Snippet Management
-- Create new code snippets.
-- Retrieve all stored snippets.
-- Retrieve individual snippets by ID.
-- Update existing snippets.
-- Partially update snippets.
+### Snippet Management
+- Create and store code snippets.
+- Retrieve all snippets.
+- Retrieve a single snippet.
+- Update snippet details.
+- Partially update snippet details.
 - Delete snippets.
-- Assign snippets to categories using category names.
 
-### 3. Search and Filtering
+### Search and Filtering
 - Search snippets by title.
 - Filter snippets by programming language.
 - Filter snippets by category.
 
-### 4. Database Relationships
-- One-to-many relationship between Categories and Snippets.
-- One category can contain multiple snippets.
-- Each snippet belongs to a category.
-- SQLAlchemy ORM handles database operations and relationships.
+## Database Relationship
 
-## 🛠️ Technology Stack
+This project uses two related database tables:
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| FastAPI | REST API development |
-| MySQL | Relational database |
-| SQLAlchemy | Object Relational Mapping |
-| PyMySQL | MySQL database connectivity |
-| Uvicorn | ASGI server |
-| Swagger UI | API testing and documentation |
+**Categories Table**
+- id
+- category_name
+- description
 
-## 📂 Project Structure
+**Snippets Table**
+- id
+- title
+- code
+- language
+- description
+- category_id (Foreign Key)
+- created_at
+
+**Relationship:** One-to-Many. One category can contain multiple snippets, and each snippet belongs to one category.
+
+## Project Structure
 
 ```text
 CodeSnippet-Vault/
@@ -60,160 +66,115 @@ CodeSnippet-Vault/
 ├── requirements.txt
 ├── README.md
 │
-└── docs/
-    └── Project documentation
+└── screenshots/
+    ├── api-overview.png
+    ├── create-snippet.png
+    ├── all-snippets.png
+    └── search-filtering.png
 ```
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
-### Step 1: Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/gopi-dintakurti/CodeSnippet-Vault.git
 ```
 
-### Step 2: Navigate to the project folder
+### 2. Navigate to the project folder
 
 ```bash
 cd CodeSnippet-Vault
 ```
 
-### Step 3: Create a virtual environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### Step 4: Activate the virtual environment
+### 4. Activate the virtual environment
 
-**Windows:**
+For Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-### Step 5: Install the dependencies
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Create the MySQL database
+### 6. Configure MySQL
 
-Open MySQL and execute:
+Create a MySQL database and configure the database connection using environment variables. Do not publish your database credentials.
 
-```sql
-CREATE DATABASE code_db;
-```
-
-Configure your own MySQL username, password, host, port, and database name in `database.py`.
-
-**Important:** Never upload database passwords or other secret credentials to GitHub.
-
-### Step 7: Run the application
+### 7. Run the application
 
 ```bash
 uvicorn main:app --reload
 ```
 
-## 🌐 API Documentation
+### 8. Open API documentation
 
-Once the application is running, open the following URLs:
-
-**Swagger UI:**
+Visit:
 
 http://127.0.0.1:8000/docs
 
-**ReDoc:**
+## API Endpoints
 
-http://127.0.0.1:8000/redoc
-
-Use Swagger UI to explore and test the available API endpoints.
-
-## 🔗 API Endpoints
-
-### Category APIs
-
-| HTTP Method | Endpoint | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/categories` | Create a category |
+| POST | `/categories` | Create category |
 | GET | `/categories` | Retrieve all categories |
-| GET | `/categories/{cat_id}` | Retrieve a category and its snippets |
-| PUT | `/categories/{cat_id}` | Update a category |
-| PATCH | `/categories/{cat_id}` | Partially update a category |
-| DELETE | `/categories/{cat_id}` | Delete a category and its snippets |
-
-### Snippet APIs
-
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| POST | `/snippets` | Create a snippet |
+| GET | `/categories/{cat_id}` | Retrieve category details |
+| PUT | `/categories/{cat_id}` | Update category |
+| PATCH | `/categories/{cat_id}` | Partially update category |
+| DELETE | `/categories/{cat_id}` | Delete category |
+| POST | `/snippets` | Create snippet |
 | GET | `/snippets` | Retrieve all snippets |
-| GET | `/snippets/{snpt_id}` | Retrieve a snippet by ID |
-| PUT | `/snippets/{snpt_id}` | Update a snippet |
-| PATCH | `/snippets/{snpt_id}` | Partially update a snippet |
-| DELETE | `/snippets/{snpt_id}` | Delete a snippet |
+| GET | `/snippets/{snpt_id}` | Retrieve a single snippet |
+| PUT | `/snippets/{snpt_id}` | Update snippet |
+| PATCH | `/snippets/{snpt_id}` | Partially update snippet |
+| DELETE | `/snippets/{snpt_id}` | Delete snippet |
+| GET | `/snippets/search` | Search snippets by title |
+| GET | `/snippets/language` | Filter snippets by language |
+| GET | `/snippets/category` | Filter snippets by category |
 
-### Search and Filter APIs
+## Project Screenshots
 
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| GET | `/snippets/search?title=Python` | Search snippets by title |
-| GET | `/snippets/language?language=Python` | Filter snippets by language |
-| GET | `/snippets/category?category_name=Loops` | Filter snippets by category |
+### 1. API Overview
 
-## 🗄️ Database Design
+![API Overview](screenshots/api-overview.png)
 
-The project uses two main tables:
+### 2. Create Snippet
 
-**Categories**
-- id
-- category_name
-- description
+![Create Snippet](screenshots/create-snippet.png)
 
-**Snippets**
-- id
-- title
-- code
-- language
-- description
-- category_id
-- created_at
+### 3. Retrieve All Snippets
 
-The `category_id` field in the Snippets table references the Categories table.
+![Retrieve All Snippets](screenshots/all-snippets.png)
 
-## 📚 Concepts Practiced
+### 4. Search and Filtering
 
-Through this project, I gained practical experience in:
+![Search and Filtering](screenshots/search-filtering.png)
 
-- Developing REST APIs using FastAPI.
-- Implementing Create, Read, Update, and Delete operations.
-- Connecting Python applications with MySQL.
-- Using SQLAlchemy ORM.
-- Implementing one-to-many relationships.
-- Writing database queries using SQLAlchemy.
-- Implementing search and filtering functionality.
-- Handling errors using HTTPException.
-- Testing APIs using Swagger UI.
+## Learning Outcomes
 
-## 🚀 Future Enhancements
+- Developed REST APIs using FastAPI.
+- Implemented CRUD operations using SQLAlchemy ORM.
+- Connected a Python application with MySQL.
+- Implemented one-to-many database relationships.
+- Practiced database queries for searching and filtering.
+- Handled HTTP exceptions and API responses.
+- Tested API endpoints using Swagger UI.
 
-- Implement sorting and pagination.
-- Add Pydantic request validation.
-- Develop a frontend using HTML, CSS, and JavaScript.
-- Connect the frontend with backend APIs using Fetch API.
-
-## 👨‍💻 Developer
+## Author
 
 **Gopi Dintakurti**
 
-Aspiring Python Backend Developer
+GitHub: [gopi-dintakurti](https://github.com/gopi-dintakurti)
 
-**Technologies:** Python | FastAPI | MySQL | SQLAlchemy | REST APIs
-
----
-
-⭐ Thank you for visiting CodeSnippet Vault!
-
-**GitHub Repository:**  
-https://github.com/gopi-dintakurti/CodeSnippet-Vault
+LinkedIn: [Gopi Dintakurti](https://www.linkedin.com/in/gopi-dintakurti-51a67433a/)
