@@ -1,6 +1,6 @@
 # CodeSnippet Vault – Code Snippet Management API
 
-CodeSnippet Vault is a REST API project developed using Python, FastAPI, MySQL, and SQLAlchemy ORM. It helps organize, store, retrieve, search, and manage reusable programming code snippets using categories.
+CodeSnippet Vault is a REST API project developed using **Python, FastAPI, MySQL, and SQLAlchemy ORM**. It provides a structured way to organize, store, retrieve, search, filter, and manage reusable programming code snippets using categories.
 
 ## Technologies Used
 
@@ -34,25 +34,33 @@ CodeSnippet Vault is a REST API project developed using Python, FastAPI, MySQL, 
 - Filter snippets by programming language.
 - Filter snippets by category.
 
-## Database Relationship
+## Database Design
 
-This project uses two related database tables:
+This project uses two related database tables.
 
 **Categories Table**
-- id
-- category_name
-- description
+
+| Column | Description |
+|---|---|
+| id | Primary key |
+| category_name | Category name |
+| description | Category description |
 
 **Snippets Table**
-- id
-- title
-- code
-- language
-- description
-- category_id (Foreign Key)
-- created_at
 
-**Relationship:** One-to-Many. One category can contain multiple snippets, and each snippet belongs to one category.
+| Column | Description |
+|---|---|
+| id | Primary key |
+| title | Snippet title |
+| code | Source code |
+| language | Programming language |
+| description | Snippet description |
+| category_id | Foreign key |
+| created_at | Creation timestamp |
+
+**Database Relationship: One-to-Many**
+
+One category can contain multiple snippets, while each snippet belongs to one category.
 
 ## Project Structure
 
@@ -81,7 +89,7 @@ CodeSnippet-Vault/
 git clone https://github.com/gopi-dintakurti/CodeSnippet-Vault.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Navigate to the project directory
 
 ```bash
 cd CodeSnippet-Vault
@@ -109,7 +117,9 @@ pip install -r requirements.txt
 
 ### 6. Configure MySQL
 
-Create a MySQL database and configure the database connection using environment variables. Do not publish your database credentials.
+- Create a MySQL database.
+- Configure your database connection in the application.
+- Make sure your database credentials are kept private.
 
 ### 7. Run the application
 
@@ -117,13 +127,17 @@ Create a MySQL database and configure the database connection using environment 
 uvicorn main:app --reload
 ```
 
-### 8. Open API documentation
+### 8. Access API Documentation
 
-Visit:
+Open the following URL in your browser:
 
+```text
 http://127.0.0.1:8000/docs
+```
 
 ## API Endpoints
+
+### Category Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -133,6 +147,11 @@ http://127.0.0.1:8000/docs
 | PUT | `/categories/{cat_id}` | Update category |
 | PATCH | `/categories/{cat_id}` | Partially update category |
 | DELETE | `/categories/{cat_id}` | Delete category |
+
+### Snippet Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
 | POST | `/snippets` | Create snippet |
 | GET | `/snippets` | Retrieve all snippets |
 | GET | `/snippets/{snpt_id}` | Retrieve a single snippet |
@@ -140,32 +159,32 @@ http://127.0.0.1:8000/docs
 | PATCH | `/snippets/{snpt_id}` | Partially update snippet |
 | DELETE | `/snippets/{snpt_id}` | Delete snippet |
 | GET | `/snippets/search` | Search snippets by title |
-| GET | `/snippets/language` | Filter snippets by language |
-| GET | `/snippets/category` | Filter snippets by category |
+| GET | `/snippets/language` | Filter by programming language |
+| GET | `/snippets/category` | Filter by category |
 
 ## Project Screenshots
 
 ### 1. API Overview
 
-![API Overview](screenshots/api-overview.png)
+![API Overview](./screenshots/api-overview.png)
 
 ### 2. Create Snippet
 
-![Create Snippet](screenshots/create-snippet.png)
+![Create Snippet](./screenshots/create-snippet.png)
 
 ### 3. Retrieve All Snippets
 
-![Retrieve All Snippets](screenshots/all-snippets.png)
+![Retrieve All Snippets](./screenshots/all-snippets.png)
 
 ### 4. Search and Filtering
 
-![Search and Filtering](screenshots/search-filtering.png)
+![Search and Filtering](./screenshots/search-filtering.png)
 
 ## Learning Outcomes
 
 - Developed REST APIs using FastAPI.
 - Implemented CRUD operations using SQLAlchemy ORM.
-- Connected a Python application with MySQL.
+- Integrated MySQL with a Python application.
 - Implemented one-to-many database relationships.
 - Practiced database queries for searching and filtering.
 - Handled HTTP exceptions and API responses.
@@ -175,6 +194,5 @@ http://127.0.0.1:8000/docs
 
 **Gopi Dintakurti**
 
-GitHub: [gopi-dintakurti](https://github.com/gopi-dintakurti)
-
-LinkedIn: [Gopi Dintakurti](https://www.linkedin.com/in/gopi-dintakurti-51a67433a/)
+- GitHub: https://github.com/gopi-dintakurti
+- LinkedIn: https://www.linkedin.com/in/gopi-dintakurti-51a67433a/
