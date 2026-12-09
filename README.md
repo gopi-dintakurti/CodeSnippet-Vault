@@ -67,6 +67,8 @@ This project uses two related database tables.
 - The `category_id` in the Snippets table references the `id` in the Categories table.
 
 ## Project Structure
+
+```text
 CodeSnippetVault/
 │
 ├── main.py
@@ -82,6 +84,7 @@ CodeSnippetVault/
     ├── all-snippets.png
     ├── search-filtering.png
     └── update-delete-snippet.png
+```
 
 ## Installation and Setup
 
@@ -133,9 +136,7 @@ uvicorn main:app --reload
 
 Open the following URL in your browser:
 
-```text
-http://127.0.0.1:8000/docs
-```
+`http://127.0.0.1:8000/docs`
 
 Swagger UI allows you to explore and test the available API endpoints.
 
@@ -165,6 +166,16 @@ Swagger UI allows you to explore and test the available API endpoints.
 | GET | `/snippets/search` | Search snippets by title |
 | GET | `/snippets/language` | Filter snippets by language |
 | GET | `/snippets/category` | Filter snippets by category |
+
+## Project Screenshots
+
+The `screenshots` folder contains five screenshots demonstrating the API functionality.
+
+1. API Overview
+2. Create Snippet
+3. Retrieve All Snippets
+4. Search and Filtering
+5. Update and Delete Snippet
 
 ## Learning Outcomes
 
