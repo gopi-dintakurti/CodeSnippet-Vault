@@ -164,21 +164,17 @@ http://127.0.0.1:8000/docs
 
 ## Project Screenshots
 
-### 1. API Overview
+### API Overview
+![API Overview](https://raw.githubusercontent.com/gopi-dintakurti/CodeSnippet-Vault/main/screenshots/api-overview.png)
 
-![API Overview](./screenshots/api-overview.png)
+### Create Snippet
+![Create Snippet](https://raw.githubusercontent.com/gopi-dintakurti/CodeSnippet-Vault/main/screenshots/create-snippet.png)
 
-### 2. Create Snippet
+### Retrieve All Snippets
+![All Snippets](https://raw.githubusercontent.com/gopi-dintakurti/CodeSnippet-Vault/main/screenshots/all-snippets.png)
 
-![Create Snippet](./screenshots/create-snippet.png)
-
-### 3. Retrieve All Snippets
-
-![Retrieve All Snippets](./screenshots/all-snippets.png)
-
-### 4. Search and Filtering
-
-![Search and Filtering](./screenshots/search-filtering.png)
+### Search and Filtering
+![Search and Filtering](https://raw.githubusercontent.com/gopi-dintakurti/CodeSnippet-Vault/main/screenshots/search-filtering.png)
 
 ## Learning Outcomes
 
